@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Cookie banner / Consent Mode v2 preferences
+   Styled against the landing-page tokens (--green, --action, --sans ...) with
+   literal fallbacks, so it also looks right on the hub index, which defines a
+   smaller set of variables.
+   ========================================================================== */
+.omd-cc{
+  --cc-green:var(--green,#00DB98);
+  --cc-black:var(--black,#000);
+  --cc-white:var(--white,#fff);
+  --cc-sans:var(--sans,"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif);
+  --cc-action:var(--action,"Oswald","Arial Narrow",Impact,sans-serif);
+  --cc-line:rgba(255,255,255,.14);
+  --cc-dim:rgba(255,255,255,.72);
+  /* Above everything, including the LeadConnector chat widget, whose shadow
+     DOM pins itself at z-index 99999999 and otherwise swallows the clicks on
+     Accept. The consent gate has to come first; the chat bubble is reachable
+     again the moment the banner is answered. */
+  position:fixed;z-index:2147483000;
+  left:0;right:0;bottom:0;
+  padding:clamp(12px,2.5vw,24px);
+  padding-bottom:calc(clamp(12px,2.5vw,24px) + env(safe-area-inset-bottom,0px));
+  font-family:var(--cc-sans);
+  display:flex;justify-content:center;
+  pointer-events:none;
+}
+.omd-cc[hidden]{display:none}
+.omd-cc-card{
+  pointer-events:auto;
+  width:min(1120px,100%);
+  background:#0b0d0e;
+  color:var(--cc-white);
+  border:1px solid var(--cc-line);
+  border-radius:14px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 12px 24px -12px rgba(0,0,0,.5);
+  padding:clamp(18px,2.4vw,28px);
+  max-height:calc(100dvh - 2*clamp(12px,2.5vw,24px));
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+/* slide up, unless the visitor asked for less motion */
+@media (prefers-reduced-motion:no-preference){
+  .omd-cc-card{animation:omd-cc-in .4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes omd-cc-in{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+}
+
+.omd-cc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2.5vw,36px);align-items:center}
+.omd-cc-title{
+  margin:0 0 6px;font-family:var(--cc-action);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;font-size:1rem;
+}
+.omd-cc-text{margin:0;color:var(--cc-dim);font-size:.92rem;line-height:1.5;max-width:68ch}
+.omd-cc-text a{color:var(--cc-green);text-decoration:none}
+.omd-cc-text a:hover{text-decoration:underline}
+
+.omd-cc-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+.omd-cc-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--cc-action);font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  font-size:.9rem;line-height:1;padding:1.05em 1.5em;border-radius:6px;
+  border:0;cursor:pointer;white-space:nowrap;text-decoration:none;
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,color .25s;
+}
+.omd-cc-accept{background:var(--cc-green);color:var(--cc-black);box-shadow:0 14px 34px -12px rgba(0,219,152,.55)}
+.omd-cc-accept:hover{background:#19e6a6;transform:translateY(-2px)}
+.omd-cc-reject{background:transparent;color:var(--cc-white);border:2px solid currentColor;padding:calc(1.05em - 2px) calc(1.5em - 2px)}
+.omd-cc-reject:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.omd-cc-manage{background:transparent;color:var(--cc-dim);padding:1.05em .6em;text-decoration:underline;text-underline-offset:3px}
+.omd-cc-manage:hover{color:var(--cc-white)}
+.omd-cc-btn:focus-visible,.omd-cc-switch input:focus-visible+.omd-cc-track{outline:2px solid var(--cc-green);outline-offset:3px}
+
+/* ---------- preferences ---------- */
+.omd-cc-prefs{margin-top:clamp(16px,2vw,22px);border-top:1px solid var(--cc-line);padding-top:clamp(16px,2vw,22px)}
+.omd-cc-prefs[hidden]{display:none}
+.omd-cc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.omd-cc-item{
+  display:flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,.04);border:1px solid var(--cc-line);
+  border-radius:10px;padding:14px 16px;
+}
+.omd-cc-item h4{margin:0 0 4px;font-size:.92rem;font-weight:700}
+.omd-cc-item p{margin:0;font-size:.8rem;line-height:1.45;color:var(--cc-dim)}
+
+/* switch */
+.omd-cc-switch{flex:none;margin-top:2px;position:relative;display:inline-flex}
+.omd-cc-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.omd-cc-track{
+  width:40px;height:23px;border-radius:999px;background:rgba(255,255,255,.18);
+  position:relative;transition:background .22s;pointer-events:none;display:block;
+}
+.omd-cc-track::after{
+  content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;
+  background:var(--cc-white);transition:transform .22s cubic-bezier(.2,.7,.2,1);
+}
+.omd-cc-switch input:checked+.omd-cc-track{background:var(--cc-green)}
+.omd-cc-switch input:checked+.omd-cc-track::after{transform:translateX(17px)}
+.omd-cc-switch input:disabled{cursor:not-allowed}
+.omd-cc-switch input:disabled+.omd-cc-track{background:var(--cc-green);opacity:.45}
+
+.omd-cc-prefs-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+
+/* ---------- the footer link that reopens this ---------- */
+.omd-cc-reopen{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.omd-cc-reopen:hover{color:var(--white,#fff)}
+
+@media (max-width:920px){
+  .omd-cc-row{grid-template-columns:minmax(0,1fr);gap:16px}
+  .omd-cc-actions{justify-content:stretch}
+  .omd-cc-actions .omd-cc-accept,.omd-cc-actions .omd-cc-reject{flex:1 1 180px}
+  .omd-cc-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .omd-cc{padding:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .omd-cc-card{border-radius:14px 14px 0 0;border-width:1px 0 0}
+  .omd-cc-actions .omd-cc-manage{width:100%;justify-content:center}
+}

@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode v2 defaults: must run BEFORE Google Tag Manager -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+/* a visitor who already chose is re-applied here, before any tag loads */
+(function(){var m=document.cookie.match(/(?:^|;\s*)omd_consent=([^;]*)/),s=null;
+if(m){try{s=JSON.parse(decodeURIComponent(m[1]));}catch(e){}}
+if(!s||s.v!==1){return;}
+var ads=s.marketing?'granted':'denied',ana=s.analytics?'granted':'denied';
+gtag('consent','update',{ad_storage:ads,ad_user_data:ads,ad_personalization:ads,personalization_storage:ads,analytics_storage:ana,functionality_storage:ana,security_storage:'granted'});
+gtag('set','ads_data_redaction',!s.marketing);
+window.omdConsentState=s;
+dataLayer.push({event:'cookie_consent_update',consent_source:'stored',consent_analytics:ana,consent_marketing:ads});})();
+</script>
+<!-- End Consent Mode v2 defaults -->
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -19,6 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/ga.css">
+<link rel="stylesheet" href="/consent/consent.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -781,5 +799,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js"
   data-widget-id="692d44ed36936d69f797a7d7">
 </script>
+<script src="/consent/consent.js" defer></script>
 </body>
 </html>
